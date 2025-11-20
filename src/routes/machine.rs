@@ -156,6 +156,7 @@ pub async fn drop(config: &ConfigData, slot: usize) -> Result<DropState, DropErr
             eprintln!("Were we already been spinning? {err:?}");
         }
         println!("Waiting for motor to stop rotating...");
+        thread::sleep(Duration::from_millis(config.debounce_delay));
         if let Err(err) = wait_until_line_hits_value(
             cam,
             EventRequestFlags::FALLING_EDGE,

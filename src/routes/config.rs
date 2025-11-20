@@ -82,6 +82,7 @@ pub struct ConfigData {
     pub slots: Vec<SlotConfig>,
     pub latch: Option<Latch>,
     pub drop_delay: u64,
+    pub debounce_delay: u64,
 }
 
 fn lookup_pin(spec: &str) -> Result<Line, gpio_cdev::Error> {
@@ -144,6 +145,7 @@ impl ConfigData {
                 .map(Latch::new)
                 .ok(),
             drop_delay: env::var("BUB_DROP_DELAY").unwrap().parse::<u64>().unwrap(),
+            debounce_delay: env::var("BUB_DEBOUNCE_DELAY").unwrap().parse::<u64>().unwrap(),
         }
     }
 }
